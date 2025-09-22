@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Day Card</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      background: #fcefe6;
+      padding: 50px;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 500px;
+      margin: 20px auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: none;
+    }
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6f61;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #e85c4a;
+    }
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Happy Teacher’s Day! SIR DABEST 🎉</h1>
+  
+  <!-- Quiz Part -->
+  <div id="quiz">
+    <p><strong>Who is your favorite student? 🤔</strong></p>
+    <input type="text" id="answer" placeholder="Type here...">
+    <button onclick="checkAnswer()">Submit</button>
+    <p id="feedback" style="color:red; font-style:italic;"></p>
+  </div>
+
+  <!-- Hidden Card -->
+  <div id="christian" class="card">
+    <h2>Sir Christian (MY DABEST TEACHER)</h2>
+    <p><em></em></p>
+    <p>Sir Christian, I am sincerely thankful that I had the chance to call you my teacher—an experience I will always value and remember.</p>
+    <p>This Teacher’s Day, I want to let you know how thankful I am that you became my teacher. It is a blessing and an honor I will always treasure, and I will never forget the privilege of being your student.</p>
+    <p>Thank you sir kasi lagi kang nandiyan, handang makinig sa mga kwento ko kahit walang kwenta HAHAHA, gaya nga sir ng sinabi ko nakasuporta lang ako lagi!🫡 Dabest ka talaga!</p>
+  </div>
+
+  <!-- Confetti Script -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    function checkAnswer() {
+      let ans = document.getElementById("answer").value.trim().toLowerCase();
+      let feedback = document.getElementById("feedback");
+
+      if(ans === "xyra") {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("christian").style.display = "block";
+        
+        // confetti effect 🎉
+        confetti({
+          particleCount: 150,
+          spread: 100,
+          origin: { y: 0.6 }
+        });
+      } else {
+        feedback.textContent = "Try again!(Firstname)";
+      }
+    }
+  </script>
+
+</body>
+</html>
